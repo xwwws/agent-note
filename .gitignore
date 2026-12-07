@@ -1,0 +1,9 @@
+# 本地工具 / 编辑器环境目录（不入库）
+.workbuddy/
+.obsidian/
+
+# Python 虚拟环境
+.venv/
+
+# macOS 系统文件
+.DS_Store
