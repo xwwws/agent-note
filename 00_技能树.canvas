@@ -1,271 +1,36 @@
 {
-	"nodes": [
-		{
-			"id": "d0000000000000a0",
-			"type": "text",
-			"text": "# AI Agent 开发 · 技能树\n\n按**能力依赖**长出来的六层，不是按笔记章节。从下往上：写得出代码 → 搭得起系统 → 跑得起来 → 会说话 → 能自主干活 → 能维护。\n\n每一条都是可检验的：「做到什么算会了」写在破折号后面。\n\n**103 个技能点，已掌握 6 个**",
-			"x": -30,
-			"y": -190,
-			"width": 700,
-			"height": 150
-		},
-
-		{
-			"id": "d0000000000000a1",
-			"type": "group",
-			"label": "L0 · 编程基础 —— 写得出代码",
-			"x": -30,
-			"y": 0,
-			"width": 1940,
-			"height": 600
-		},
-		{
-			"id": "d0000000000000b1",
-			"type": "text",
-			"text": "**Python 工程能力**\n\n- [x] 基础语法 —— 推导式、切片、解包\n- [ ] 类型注解 —— 全项目 mypy 无报错\n- [ ] async/await —— 说清 await 时线程在做什么\n- [ ] 装饰器 —— 能写带参数的装饰器\n- [ ] 上下文管理器 —— 自己实现 with 协议\n- [ ] 异常处理 —— 分清可恢复与致命，不写裸 except\n- [ ] 包管理 —— venv 可复现，懂 lock 的意义\n- [ ] 调试 —— 会用 breakpoint 而非 print\n\n[[07_后端需要掌握的内容]]",
-			"x": 0,
-			"y": 70,
-			"width": 620,
-			"height": 460
-		},
-		{
-			"id": "d0000000000000b2",
-			"type": "text",
-			"text": "**前端与协作工具**\n\n- [ ] TypeScript —— 读得懂泛型与联合类型\n- [ ] Git —— 解冲突、revert 单次提交、懂 rebase\n- [ ] 命令行 —— 不看教程用 vim 改配置\n- [ ] 读 traceback —— 能定位到自己的那一行\n- [ ] 读英文文档 —— 不等翻译，直接看官方\n- [ ] 提问能力 —— 能把问题缩成最小复现",
-			"x": 660,
-			"y": 70,
-			"width": 620,
-			"height": 460
-		},
-
-		{
-			"id": "d0000000000000a2",
-			"type": "group",
-			"label": "L1 · 应用骨架 —— 搭得起系统（三块并行，缺一块就跑不通）",
-			"x": -30,
-			"y": 660,
-			"width": 1940,
-			"height": 600
-		},
-		{
-			"id": "d0000000000000b3",
-			"type": "text",
-			"text": "**服务层**\n\n- [ ] HTTP 语义 —— 方法/状态码/头，401 与 403 之别\n- [ ] API 设计 —— 路径一致、错误码统一\n- [ ] FastAPI 路由 —— 懂 Depends 的执行时机\n- [ ] Pydantic 校验 —— 错误信息对用户可读\n- [ ] 分层 —— router/service/repository 各管什么\n- [ ] 鉴权 —— JWT 或 Cookie，懂 httpOnly 防什么\n- [ ] 并发 —— worker/asyncio/线程池各解决什么\n- [ ] 全局异常 —— 统一处理 + trace id\n- [ ] 结构化日志 —— JSON 日志，按请求追踪\n- [ ] 幂等 —— 哪些接口需要、怎么实现\n\n[[02_FastAPI后端]]",
-			"x": 0,
-			"y": 730,
-			"width": 620,
-			"height": 460
-		},
-		{
-			"id": "d0000000000000b4",
-			"type": "text",
-			"text": "**数据层**\n\n- [ ] 关系建模 —— 画出表结构，说清一对多怎么落\n- [ ] SQL —— 手写多表 JOIN、GROUP BY、子查询\n- [ ] 索引 —— 读得懂 EXPLAIN 的扫描方式\n- [ ] 事务 —— 说清 ACID，知道何时必须用\n- [ ] 锁 —— 行锁/表锁/乐观锁的代价\n- [ ] ORM —— SQLAlchemy 2.0 建模与查询\n- [ ] 迁移 —— Alembic 改表，生产过程安全\n- [ ] N+1 —— 能识别并用 selectinload 解决\n- [ ] Redis —— 缓存/锁/限流/队列的取舍\n- [ ] 建模能力 —— 给定需求能直接设计出表\n\n[[07_后端需要掌握的内容]]",
-			"x": 660,
-			"y": 730,
-			"width": 620,
-			"height": 460
-		},
-		{
-			"id": "d0000000000000b5",
-			"type": "text",
-			"text": "**界面层**\n\n- [ ] React 心智 —— 状态驱动渲染、单向数据流\n- [ ] 组件设计 —— 能拆出可复用、props 不臃肿\n- [ ] 状态管理 —— 判断什么放本地、什么放全局\n- [ ] App Router —— layout/page/route 的文件约定\n- [ ] SC vs CC —— 判断该在哪侧渲染、为什么\n- [ ] 数据获取 —— fetch 缓存、revalidate、no-store\n- [ ] 流式渲染 —— ReadableStream 边收边渲染\n- [ ] 状态完整 —— 加载/错误/空态都处理了\n\n[[03_Nextjs前端]]",
-			"x": 1320,
-			"y": 730,
-			"width": 620,
-			"height": 460
-		},
-
-		{
-			"id": "d0000000000000a3",
-			"type": "group",
-			"label": "L2 · 交付 —— 跑得起来",
-			"x": -30,
-			"y": 1320,
-			"width": 1940,
-			"height": 600
-		},
-		{
-			"id": "d0000000000000b6",
-			"type": "text",
-			"text": "**容器化**\n\n- [x] 镜像与容器 —— 写 Dockerfile，懂分层缓存\n- [x] Compose —— 多服务编排、depends_on、网络\n- [ ] 多阶段构建 —— 生产镜像体积减半\n- [ ] 数据卷 —— bind mount 与 volume 的差别\n- [ ] 镜像仓库 —— tag/推拉，懂 latest 的危害\n- [ ] 构建上下文 —— .dockerignore 该排除什么\n\n[[04_Docker与部署]]",
-			"x": 0,
-			"y": 1390,
-			"width": 620,
-			"height": 460
-		},
-		{
-			"id": "d0000000000000b7",
-			"type": "text",
-			"text": "**线上运维**\n\n- [x] Linux 常用命令 —— 文件/权限/进程/日志随手查\n- [x] SSH / SCP —— 免密登录、传文件\n- [x] 反向代理 —— 前缀剥离、SSE 不缓冲\n- [ ] HTTPS —— 证书链与自动续期\n- [ ] DNS —— A 记录与解析过程\n- [ ] 健康检查 —— /health 反映依赖状态\n- [ ] 日志轮转 —— 不撑爆磁盘\n- [ ] 备份恢复 —— pg_dump 且真演练过\n- [ ] 版本回滚 —— 有版本号，一条命令回退\n- [ ] 安全基线 —— 端口不裸奔、密钥不进镜像\n\n[[04_Docker与部署]]",
-			"x": 660,
-			"y": 1390,
-			"width": 620,
-			"height": 460
-		},
-
-		{
-			"id": "d0000000000000a4",
-			"type": "group",
-			"label": "L3 · LLM 应用 —— 会说话",
-			"x": -30,
-			"y": 1980,
-			"width": 1940,
-			"height": 600,
-			"color": "3"
-		},
-		{
-			"id": "d0000000000000b8",
-			"type": "text",
-			"text": "**模型调用**\n\n- [ ] Chat Completions —— messages/role/context 限制\n- [ ] 参数 —— temperature / top_p / max_tokens 的影响\n- [ ] 供应商差异 —— 换 base_url 即切，知各家边界\n- [ ] 流式协议 —— SSE 帧、[DONE]、增量 delta\n- [ ] 增量解析 —— 处理 TCP 拆包不炸 JSON\n- [ ] 中断 —— 用户关页面能中止上游\n- [ ] 用量 —— 每次调用花了多少 token 与钱\n\n[[05_Agent核心]]",
-			"x": 0,
-			"y": 2050,
-			"width": 620,
-			"height": 460
-		},
-		{
-			"id": "d0000000000000b9",
-			"type": "text",
-			"text": "**提示词工程**\n\n- [ ] 角色与约束 —— system prompt 稳定可复现\n- [ ] 结构化输出 —— 稳定返回 JSON\n- [ ] Few-shot —— 何时给例子、给几个\n- [ ] 思维链 —— 何时该让模型先想再做\n- [ ] 防注入 —— 用户输入不改变指令\n- [ ] 版本管理 —— 改动可对比、可回滚\n\n[[05_Agent核心]]",
-			"x": 660,
-			"y": 2050,
-			"width": 620,
-			"height": 460
-		},
-		{
-			"id": "d0000000000000ba",
-			"type": "text",
-			"text": "**上下文管理**\n\n- [ ] Token 估算 —— 估得准中英文，会分预算\n- [ ] 滑动窗口 —— 只留最近 N 条\n- [ ] 摘要压缩 —— 压缩旧对话不丢关键事实\n- [ ] 裁剪优先级 —— system 永不裁、工具结果可截断\n- [ ] 组装顺序 —— system → 摘要 → 历史 → 本轮\n\n[[05_Agent核心]]",
-			"x": 1320,
-			"y": 2050,
-			"width": 620,
-			"height": 460
-		},
-
-		{
-			"id": "d0000000000000a5",
-			"type": "group",
-			"label": "L4 · Agent 能力 —— 能自主干活（这一层决定它是不是 Agent）",
-			"x": -30,
-			"y": 2640,
-			"width": 1940,
-			"height": 600,
-			"color": "6"
-		},
-		{
-			"id": "d0000000000000bb",
-			"type": "text",
-			"text": "**工具调用**\n\n- [ ] 工具 schema —— description 让模型知道何时该用\n- [ ] 调用解析 —— tool_calls 与 arguments 反序列化\n- [ ] 结果回填 —— role=tool + tool_call_id 对齐\n- [ ] 循环控制 —— 最大轮数、识别重复调用\n- [ ] 并行调用 —— 多个 tool_calls 并发执行\n- [ ] 流式拼接 —— 被切碎的 arguments 增量合并\n- [ ] 失败处理 —— 工具报错转文本给模型\n- [ ] 工具分级 —— 写操作需人工确认\n\n[[05_Agent核心]]",
-			"x": 0,
-			"y": 2710,
-			"width": 620,
-			"height": 460
-		},
-		{
-			"id": "d0000000000000bc",
-			"type": "text",
-			"text": "**Agent 架构**\n\n- [ ] ReAct 循环 —— 思考-行动-观察，能手写不用框架\n- [ ] 任务规划 —— plan-and-execute 拆步骤\n- [ ] 记忆分层 —— 上下文 / 长期库 / 工作记忆\n- [ ] 状态机 —— 可断点恢复的长任务\n- [ ] RAG —— 切分/embedding/检索/重排全链路\n- [ ] 向量库 —— pgvector 存取与召回取舍\n- [ ] 多 Agent —— supervisor 的适用与代价\n- [ ] 框架认知 —— LangGraph 解决什么、何时不该用\n\n[[05_Agent核心]]",
-			"x": 660,
-			"y": 2710,
-			"width": 620,
-			"height": 460
-		},
-
-		{
-			"id": "d0000000000000a6",
-			"type": "group",
-			"label": "L5 · 产品化 —— 能用、能维护、能迭代",
-			"x": -30,
-			"y": 3300,
-			"width": 1940,
-			"height": 600,
-			"color": "5"
-		},
-		{
-			"id": "d0000000000000bd",
-			"type": "text",
-			"text": "**系统设计**\n\n- [ ] 需求拆解 —— 把「做个 Agent」拆成可交付里程碑\n- [ ] 技术选型 —— 每个选择说得出理由与代价\n- [ ] 数据流 —— 画清一次请求经过哪些组件\n- [ ] 成本模型 —— 用户量上来先撑不住的是什么\n- [ ] 扩展性 —— 加一个工具/模型要改几处",
-			"x": 0,
-			"y": 3370,
-			"width": 620,
-			"height": 460
-		},
-		{
-			"id": "d0000000000000be",
-			"type": "text",
-			"text": "**评估与迭代**\n\n- [ ] 效果标准 —— 定义「答得好」，不靠感觉\n- [ ] 回归测试 —— 改提示词后能验证没变差\n- [ ] 可观测性 —— 每次调用有完整 trace\n- [ ] 失败分析 —— 分清是模型、提示词还是代码的锅\n- [ ] 反馈闭环 —— 有收集渠道且真在用\n- [ ] 数据飞轮 —— 用真实对话反过来改进效果",
-			"x": 660,
-			"y": 3370,
-			"width": 620,
-			"height": 460
-		}
+	"nodes":[
+		{"id":"d0000000000000a1","type":"group","x":40,"y":-560,"width":1940,"height":600,"label":"L0 · 编程基础 —— 写得出代码"},
+		{"id":"d0000000000000a2","type":"group","x":40,"y":320,"width":1940,"height":600,"label":"L1 · 应用骨架 —— 搭得起系统（三块并行，缺一块就跑不通）"},
+		{"id":"d0000000000000a3","type":"group","x":40,"y":1280,"width":1940,"height":600,"label":"L2 · 交付 —— 跑得起来"},
+		{"id":"d0000000000000a4","type":"group","x":40,"y":2120,"width":1940,"height":600,"color":"3","label":"L3 · LLM 应用 —— 会说话"},
+		{"id":"d0000000000000a5","type":"group","x":40,"y":3040,"width":1940,"height":600,"color":"6","label":"L4 · Agent 能力 —— 能自主干活（这一层决定它是不是 Agent）"},
+		{"id":"d0000000000000a6","type":"group","x":40,"y":4000,"width":1940,"height":600,"color":"5","label":"L5 · 产品化 —— 能用、能维护、能迭代"},
+		{"id":"d0000000000000a0","type":"text","text":"# AI Agent 开发 · 技能树\n\n按**能力依赖**长出来的六层，不是按笔记章节。从下往上：写得出代码 → 搭得起系统 → 跑得起来 → 会说话 → 能自主干活 → 能维护。\n\n每一条都是可检验的：「做到什么算会了」写在破折号后面。\n\n**103 个技能点，已掌握 6 个**","x":-30,"y":-190,"width":700,"height":150},
+		{"id":"d0000000000000ba","type":"text","text":"**上下文管理**\n\n- [ ] Token 估算 —— 估得准中英文，会分预算\n- [ ] 滑动窗口 —— 只留最近 N 条\n- [ ] 摘要压缩 —— 压缩旧对话不丢关键事实\n- [ ] 裁剪优先级 —— system 永不裁、工具结果可截断\n- [ ] 组装顺序 —— system → 摘要 → 历史 → 本轮\n\n[[05_Agent核心]]","x":1320,"y":2050,"width":620,"height":460},
+		{"id":"d0000000000000b5","type":"text","text":"**界面层**\n\n- [ ] React 心智 —— 状态驱动渲染、单向数据流\n- [ ] 组件设计 —— 能拆出可复用、props 不臃肿\n- [ ] 状态管理 —— 判断什么放本地、什么放全局\n- [ ] App Router —— layout/page/route 的文件约定\n- [ ] SC vs CC —— 判断该在哪侧渲染、为什么\n- [ ] 数据获取 —— fetch 缓存、revalidate、no-store\n- [ ] 流式渲染 —— ReadableStream 边收边渲染\n- [ ] 状态完整 —— 加载/错误/空态都处理了\n\n[[03_Nextjs前端]]","x":1320,"y":730,"width":620,"height":460},
+		{"id":"d0000000000000b1","type":"text","text":"**Python 工程能力**\n\n- [x] 基础语法 —— 推导式、切片、解包\n- [ ] 类型注解 —— 全项目 mypy 无报错\n- [ ] async/await —— 说清 await 时线程在做什么\n- [ ] 装饰器 —— 能写带参数的装饰器\n- [ ] 上下文管理器 —— 自己实现 with 协议\n- [ ] 异常处理 —— 分清可恢复与致命，不写裸 except\n- [ ] 包管理 —— venv 可复现，懂 lock 的意义\n- [ ] 调试 —— 会用 breakpoint 而非 print\n\n[[07_后端需要掌握的内容]]","x":70,"y":-490,"width":620,"height":460},
+		{"id":"d0000000000000b2","type":"text","text":"**前端与协作工具**\n\n- [ ] TypeScript —— 读得懂泛型与联合类型\n- [ ] Git —— 解冲突、revert 单次提交、懂 rebase\n- [ ] 命令行 —— 不看教程用 vim 改配置\n- [ ] 读 traceback —— 能定位到自己的那一行\n- [ ] 读英文文档 —— 不等翻译，直接看官方\n- [ ] 提问能力 —— 能把问题缩成最小复现","x":730,"y":-490,"width":620,"height":460},
+		{"id":"d0000000000000b3","type":"text","text":"**服务层**\n\n- [ ] HTTP 语义 —— 方法/状态码/头，401 与 403 之别\n- [ ] API 设计 —— 路径一致、错误码统一\n- [ ] FastAPI 路由 —— 懂 Depends 的执行时机\n- [ ] Pydantic 校验 —— 错误信息对用户可读\n- [ ] 分层 —— router/service/repository 各管什么\n- [ ] 鉴权 —— JWT 或 Cookie，懂 httpOnly 防什么\n- [ ] 并发 —— worker/asyncio/线程池各解决什么\n- [ ] 全局异常 —— 统一处理 + trace id\n- [ ] 结构化日志 —— JSON 日志，按请求追踪\n- [ ] 幂等 —— 哪些接口需要、怎么实现\n\n[[02_FastAPI后端]]","x":70,"y":390,"width":620,"height":460},
+		{"id":"d0000000000000b4","type":"text","text":"**数据层**\n\n- [ ] 关系建模 —— 画出表结构，说清一对多怎么落\n- [ ] SQL —— 手写多表 JOIN、GROUP BY、子查询\n- [ ] 索引 —— 读得懂 EXPLAIN 的扫描方式\n- [ ] 事务 —— 说清 ACID，知道何时必须用\n- [ ] 锁 —— 行锁/表锁/乐观锁的代价\n- [ ] ORM —— SQLAlchemy 2.0 建模与查询\n- [ ] 迁移 —— Alembic 改表，生产过程安全\n- [ ] N+1 —— 能识别并用 selectinload 解决\n- [ ] Redis —— 缓存/锁/限流/队列的取舍\n- [ ] 建模能力 —— 给定需求能直接设计出表\n\n[[07_后端需要掌握的内容]]","x":730,"y":390,"width":620,"height":460},
+		{"id":"d0000000000000b6","type":"text","text":"**容器化**\n\n- [x] 镜像与容器 —— 写 Dockerfile，懂分层缓存\n- [x] Compose —— 多服务编排、depends_on、网络\n- [ ] 多阶段构建 —— 生产镜像体积减半\n- [ ] 数据卷 —— bind mount 与 volume 的差别\n- [ ] 镜像仓库 —— tag/推拉，懂 latest 的危害\n- [ ] 构建上下文 —— .dockerignore 该排除什么\n\n[[04_Docker与部署]]","x":70,"y":1350,"width":620,"height":460},
+		{"id":"d0000000000000b7","type":"text","text":"**线上运维**\n\n- [x] Linux 常用命令 —— 文件/权限/进程/日志随手查\n- [x] SSH / SCP —— 免密登录、传文件\n- [x] 反向代理 —— 前缀剥离、SSE 不缓冲\n- [ ] HTTPS —— 证书链与自动续期\n- [ ] DNS —— A 记录与解析过程\n- [ ] 健康检查 —— /health 反映依赖状态\n- [ ] 日志轮转 —— 不撑爆磁盘\n- [ ] 备份恢复 —— pg_dump 且真演练过\n- [ ] 版本回滚 —— 有版本号，一条命令回退\n- [ ] 安全基线 —— 端口不裸奔、密钥不进镜像\n\n[[04_Docker与部署]]","x":730,"y":1350,"width":620,"height":460},
+		{"id":"d0000000000000b8","type":"text","text":"**模型调用**\n\n- [ ] Chat Completions —— messages/role/context 限制\n- [ ] 参数 —— temperature / top_p / max_tokens 的影响\n- [ ] 供应商差异 —— 换 base_url 即切，知各家边界\n- [ ] 流式协议 —— SSE 帧、[DONE]、增量 delta\n- [ ] 增量解析 —— 处理 TCP 拆包不炸 JSON\n- [ ] 中断 —— 用户关页面能中止上游\n- [ ] 用量 —— 每次调用花了多少 token 与钱\n\n[[05_Agent核心]]","x":70,"y":2190,"width":620,"height":460},
+		{"id":"d0000000000000b9","type":"text","text":"**提示词工程**\n\n- [ ] 角色与约束 —— system prompt 稳定可复现\n- [ ] 结构化输出 —— 稳定返回 JSON\n- [ ] Few-shot —— 何时给例子、给几个\n- [ ] 思维链 —— 何时该让模型先想再做\n- [ ] 防注入 —— 用户输入不改变指令\n- [ ] 版本管理 —— 改动可对比、可回滚\n\n[[05_Agent核心]]","x":730,"y":2190,"width":620,"height":460},
+		{"id":"d0000000000000bb","type":"text","text":"**工具调用**\n\n- [ ] 工具 schema —— description 让模型知道何时该用\n- [ ] 调用解析 —— tool_calls 与 arguments 反序列化\n- [ ] 结果回填 —— role=tool + tool_call_id 对齐\n- [ ] 循环控制 —— 最大轮数、识别重复调用\n- [ ] 并行调用 —— 多个 tool_calls 并发执行\n- [ ] 流式拼接 —— 被切碎的 arguments 增量合并\n- [ ] 失败处理 —— 工具报错转文本给模型\n- [ ] 工具分级 —— 写操作需人工确认\n\n[[05_Agent核心]]","x":70,"y":3110,"width":620,"height":460},
+		{"id":"d0000000000000bc","type":"text","text":"**Agent 架构**\n\n- [ ] ReAct 循环 —— 思考-行动-观察，能手写不用框架\n- [ ] 任务规划 —— plan-and-execute 拆步骤\n- [ ] 记忆分层 —— 上下文 / 长期库 / 工作记忆\n- [ ] 状态机 —— 可断点恢复的长任务\n- [ ] RAG —— 切分/embedding/检索/重排全链路\n- [ ] 向量库 —— pgvector 存取与召回取舍\n- [ ] 多 Agent —— supervisor 的适用与代价\n- [ ] 框架认知 —— LangGraph 解决什么、何时不该用\n\n[[05_Agent核心]]","x":730,"y":3110,"width":620,"height":460},
+		{"id":"d0000000000000bd","type":"text","text":"**系统设计**\n\n- [ ] 需求拆解 —— 把「做个 Agent」拆成可交付里程碑\n- [ ] 技术选型 —— 每个选择说得出理由与代价\n- [ ] 数据流 —— 画清一次请求经过哪些组件\n- [ ] 成本模型 —— 用户量上来先撑不住的是什么\n- [ ] 扩展性 —— 加一个工具/模型要改几处","x":70,"y":4040,"width":620,"height":460},
+		{"id":"d0000000000000be","type":"text","text":"**评估与迭代**\n\n- [ ] 效果标准 —— 定义「答得好」，不靠感觉\n- [ ] 回归测试 —— 改提示词后能验证没变差\n- [ ] 可观测性 —— 每次调用有完整 trace\n- [ ] 失败分析 —— 分清是模型、提示词还是代码的锅\n- [ ] 反馈闭环 —— 有收集渠道且真在用\n- [ ] 数据飞轮 —— 用真实对话反过来改进效果","x":730,"y":4040,"width":620,"height":460}
 	],
-	"edges": [
-		{
-			"id": "e100000000000001",
-			"fromNode": "d0000000000000b1",
-			"fromSide": "bottom",
-			"toNode": "d0000000000000b3",
-			"toSide": "top",
-			"label": "写得了才搭得了"
-		},
-		{
-			"id": "e100000000000002",
-			"fromNode": "d0000000000000b3",
-			"fromSide": "right",
-			"toNode": "d0000000000000b4",
-			"toSide": "left",
-			"label": "服务要读写数据"
-		},
-		{
-			"id": "e100000000000003",
-			"fromNode": "d0000000000000b4",
-			"fromSide": "right",
-			"toNode": "d0000000000000b5",
-			"toSide": "left",
-			"label": "接口给界面用"
-		},
-		{
-			"id": "e100000000000004",
-			"fromNode": "d0000000000000b3",
-			"fromSide": "bottom",
-			"toNode": "d0000000000000b6",
-			"toSide": "top"
-		},
-		{
-			"id": "e100000000000005",
-			"fromNode": "d0000000000000b6",
-			"fromSide": "bottom",
-			"toNode": "d0000000000000b8",
-			"toSide": "top"
-		},
-		{
-			"id": "e100000000000006",
-			"fromNode": "d0000000000000b8",
-			"fromSide": "right",
-			"toNode": "d0000000000000b9",
-			"toSide": "left"
-		},
-		{
-			"id": "e100000000000007",
-			"fromNode": "d0000000000000b8",
-			"fromSide": "bottom",
-			"toNode": "d0000000000000bb",
-			"toSide": "top",
-			"label": "从会说话到能干活"
-		},
-		{
-			"id": "e100000000000008",
-			"fromNode": "d0000000000000bb",
-			"fromSide": "right",
-			"toNode": "d0000000000000bc",
-			"toSide": "left"
-		},
-		{
-			"id": "e100000000000009",
-			"fromNode": "d0000000000000bb",
-			"fromSide": "bottom",
-			"toNode": "d0000000000000bd",
-			"toSide": "top"
-		}
+	"edges":[
+		{"id":"e100000000000001","fromNode":"d0000000000000b1","fromSide":"bottom","toNode":"d0000000000000b3","toSide":"top","label":"写得了才搭得了"},
+		{"id":"e100000000000002","fromNode":"d0000000000000b3","fromSide":"right","toNode":"d0000000000000b4","toSide":"left","label":"服务要读写数据"},
+		{"id":"e100000000000003","fromNode":"d0000000000000b4","fromSide":"right","toNode":"d0000000000000b5","toSide":"left","label":"接口给界面用"},
+		{"id":"e100000000000004","fromNode":"d0000000000000b3","fromSide":"bottom","toNode":"d0000000000000b6","toSide":"top"},
+		{"id":"e100000000000005","fromNode":"d0000000000000b6","fromSide":"bottom","toNode":"d0000000000000b8","toSide":"top"},
+		{"id":"e100000000000006","fromNode":"d0000000000000b8","fromSide":"right","toNode":"d0000000000000b9","toSide":"left"},
+		{"id":"e100000000000007","fromNode":"d0000000000000b8","fromSide":"bottom","toNode":"d0000000000000bb","toSide":"top","label":"从会说话到能干活"},
+		{"id":"e100000000000008","fromNode":"d0000000000000bb","fromSide":"right","toNode":"d0000000000000bc","toSide":"left"},
+		{"id":"e100000000000009","fromNode":"d0000000000000bb","fromSide":"bottom","toNode":"d0000000000000bd","toSide":"top"}
 	]
 }
