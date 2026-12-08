@@ -1,0 +1,246 @@
+{
+	"nodes": [
+		{
+			"id": "b1c2d3e4f5000001",
+			"type": "text",
+			"text": "# AI Agent 开发 · 技能树\n\n目标：独立做出并上线一个可用的 Agent 项目。\n\n**怎么看这张图**：左边是七个支柱，中间是支柱的定位，右边是要点亮的技能点。勾选状态反映当前进度，改进度请编辑对应笔记。",
+			"x": 0,
+			"y": 1350,
+			"width": 300,
+			"height": 240
+		},
+		{
+			"id": "b1c2d3e4f5000002",
+			"type": "text",
+			"text": "**语言基础**\n\n地基，决定后面学得快不快",
+			"x": 420,
+			"y": 400,
+			"width": 300,
+			"height": 150,
+			"color": "3"
+		},
+		{
+			"id": "b1c2d3e4f5000003",
+			"type": "text",
+			"text": "**数据库**\n\n一切状态都落在这里",
+			"x": 420,
+			"y": 820,
+			"width": 300,
+			"height": 150,
+			"color": "5"
+		},
+		{
+			"id": "b1c2d3e4f5000004",
+			"type": "text",
+			"text": "**计算机网络**\n\n调试时最常卡住的那一层",
+			"x": 420,
+			"y": 1240,
+			"width": 300,
+			"height": 150,
+			"color": "5"
+		},
+		{
+			"id": "b1c2d3e4f5000005",
+			"type": "text",
+			"text": "**后端工程**\n\n业务逻辑的载体",
+			"x": 420,
+			"y": 1660,
+			"width": 300,
+			"height": 150,
+			"color": "3"
+		},
+		{
+			"id": "b1c2d3e4f5000006",
+			"type": "text",
+			"text": "**前端工程**\n\n用户唯一看得见的部分",
+			"x": 420,
+			"y": 2080,
+			"width": 300,
+			"height": 150,
+			"color": "3"
+		},
+		{
+			"id": "b1c2d3e4f5000007",
+			"type": "text",
+			"text": "**部署运维**\n\n让东西真能跑在线上",
+			"x": 420,
+			"y": 2500,
+			"width": 300,
+			"height": 150,
+			"color": "4"
+		},
+		{
+			"id": "b1c2d3e4f5000008",
+			"type": "text",
+			"text": "**Agent 核心**\n\n项目之所以是 Agent 的原因",
+			"x": 420,
+			"y": 2920,
+			"width": 300,
+			"height": 150,
+			"color": "6"
+		},
+		{
+			"id": "b1c2d3e4f5000009",
+			"type": "text",
+			"text": "**语言基础**\n\n- [x] Python 基础语法\n- [ ] 类型注解与泛型\n- [ ] async / await 异步\n- [ ] 装饰器与上下文管理器\n- [ ] 包管理与虚拟环境\n- [ ] TypeScript 类型系统\n- [ ] 异常处理与日志规范\n\n[[07_后端需要掌握的内容]]",
+			"x": 820,
+			"y": 300,
+			"width": 520,
+			"height": 350
+		},
+		{
+			"id": "b1c2d3e4f5000010",
+			"type": "text",
+			"text": "**数据库**\n\n- [ ] SQL 查询与 JOIN\n- [ ] 索引原理与 EXPLAIN 执行计划\n- [ ] 事务与隔离级别\n- [ ] 锁与并发控制\n- [ ] 分库分表（了解即可）\n- [ ] PostgreSQL 特有：JSONB、全文检索\n- [ ] Redis 缓存与过期策略\n- [ ] Redis 分布式锁与限流计数\n\n[[07_后端需要掌握的内容]]",
+			"x": 820,
+			"y": 720,
+			"width": 520,
+			"height": 350
+		},
+		{
+			"id": "b1c2d3e4f5000011",
+			"type": "text",
+			"text": "**计算机网络**\n\n- [ ] HTTP 方法与状态码\n- [ ] HTTPS 握手与证书链\n- [ ] TCP / UDP 的区别与适用场景\n- [ ] 三次握手、四次挥手\n- [ ] DNS 解析过程\n- [ ] SSE 与 WebSocket 的区别\n- [ ] 反向代理与端口转发\n\n[[07_后端需要掌握的内容]]",
+			"x": 820,
+			"y": 1140,
+			"width": 520,
+			"height": 350
+		},
+		{
+			"id": "b1c2d3e4f5000012",
+			"type": "text",
+			"text": "**后端工程**\n\n- [x] FastAPI 路由与请求参数\n- [ ] FastAPI 依赖注入 Depends\n- [ ] Pydantic 数据校验\n- [ ] SQLAlchemy 2.0 ORM\n- [ ] Alembic 数据库迁移\n- [ ] 鉴权：JWT / Cookie / Session\n- [ ] 中间件与全局异常处理\n\n[[02_FastAPI后端]]",
+			"x": 820,
+			"y": 1560,
+			"width": 520,
+			"height": 350
+		},
+		{
+			"id": "b1c2d3e4f5000013",
+			"type": "text",
+			"text": "**前端工程**\n\n- [ ] TypeScript 基础\n- [ ] React 组件与状态管理\n- [ ] Next.js App Router\n- [ ] Server / Client Component 区分\n- [ ] rewrites 代理与环境变量\n- [ ] 流式响应读取（ReadableStream）\n- [ ] Tailwind 与响应式布局\n\n[[03_Nextjs前端]]",
+			"x": 820,
+			"y": 1980,
+			"width": 520,
+			"height": 350
+		},
+		{
+			"id": "b1c2d3e4f5000014",
+			"type": "text",
+			"text": "**部署运维**\n\n- [x] Linux 常用命令\n- [x] SSH / SCP 远程操作\n- [x] Docker 镜像与容器\n- [x] Docker Compose 编排\n- [x] Nginx 反向代理\n- [ ] HTTPS 与证书自动续期\n- [ ] 健康检查与日志轮转\n- [ ] 备份、恢复与版本回滚\n\n[[04_Docker与部署]] · [[06_Linux常用命令]]",
+			"x": 820,
+			"y": 2400,
+			"width": 520,
+			"height": 350
+		},
+		{
+			"id": "b1c2d3e4f5000015",
+			"type": "text",
+			"text": "**Agent 核心**\n\n- [ ] 模型 API 调用与参数（temperature 等）\n- [ ] 提示词设计与结构化输出\n- [ ] SSE 流式协议与增量解析\n- [ ] Tool Calling 与循环控制\n- [ ] 上下文窗口管理与摘要压缩\n- [ ] RAG：向量检索、pgvector\n- [ ] 状态机与长任务编排\n- [ ] 多 Agent 协作（进阶）\n\n[[05_Agent核心]]",
+			"x": 820,
+			"y": 2820,
+			"width": 520,
+			"height": 350
+		}
+	],
+	"edges": [
+		{
+			"id": "f000000000000001",
+			"fromNode": "b1c2d3e4f5000001",
+			"fromSide": "right",
+			"toNode": "b1c2d3e4f5000002",
+			"toSide": "left"
+		},
+		{
+			"id": "f000000000000002",
+			"fromNode": "b1c2d3e4f5000001",
+			"fromSide": "right",
+			"toNode": "b1c2d3e4f5000003",
+			"toSide": "left"
+		},
+		{
+			"id": "f000000000000003",
+			"fromNode": "b1c2d3e4f5000001",
+			"fromSide": "right",
+			"toNode": "b1c2d3e4f5000004",
+			"toSide": "left"
+		},
+		{
+			"id": "f000000000000004",
+			"fromNode": "b1c2d3e4f5000001",
+			"fromSide": "right",
+			"toNode": "b1c2d3e4f5000005",
+			"toSide": "left"
+		},
+		{
+			"id": "f000000000000005",
+			"fromNode": "b1c2d3e4f5000001",
+			"fromSide": "right",
+			"toNode": "b1c2d3e4f5000006",
+			"toSide": "left"
+		},
+		{
+			"id": "f000000000000006",
+			"fromNode": "b1c2d3e4f5000001",
+			"fromSide": "right",
+			"toNode": "b1c2d3e4f5000007",
+			"toSide": "left"
+		},
+		{
+			"id": "f000000000000007",
+			"fromNode": "b1c2d3e4f5000001",
+			"fromSide": "right",
+			"toNode": "b1c2d3e4f5000008",
+			"toSide": "left"
+		},
+		{
+			"id": "f000000000000008",
+			"fromNode": "b1c2d3e4f5000002",
+			"fromSide": "right",
+			"toNode": "b1c2d3e4f5000009",
+			"toSide": "left"
+		},
+		{
+			"id": "f000000000000009",
+			"fromNode": "b1c2d3e4f5000003",
+			"fromSide": "right",
+			"toNode": "b1c2d3e4f5000010",
+			"toSide": "left"
+		},
+		{
+			"id": "f000000000000010",
+			"fromNode": "b1c2d3e4f5000004",
+			"fromSide": "right",
+			"toNode": "b1c2d3e4f5000011",
+			"toSide": "left"
+		},
+		{
+			"id": "f000000000000011",
+			"fromNode": "b1c2d3e4f5000005",
+			"fromSide": "right",
+			"toNode": "b1c2d3e4f5000012",
+			"toSide": "left"
+		},
+		{
+			"id": "f000000000000012",
+			"fromNode": "b1c2d3e4f5000006",
+			"fromSide": "right",
+			"toNode": "b1c2d3e4f5000013",
+			"toSide": "left"
+		},
+		{
+			"id": "f000000000000013",
+			"fromNode": "b1c2d3e4f5000007",
+			"fromSide": "right",
+			"toNode": "b1c2d3e4f5000014",
+			"toSide": "left"
+		},
+		{
+			"id": "f000000000000014",
+			"fromNode": "b1c2d3e4f5000008",
+			"fromSide": "right",
+			"toNode": "b1c2d3e4f5000015",
+			"toSide": "left"
+		}
+	]
+}
