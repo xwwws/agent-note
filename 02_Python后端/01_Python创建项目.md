@@ -16,4 +16,6 @@
 - 添加路由
 	- 创建路由文件  从fastapi中引入`APIRouter`
 - [连接数据库](./02_数据库连接.md) 
-- 数据的crud
+- [数据的 CRUD](./03_数据库CRUD.md)
+- [路由参数处理（Annotated / Schema / Depends）](./04_路由参数处理.md)
+- 

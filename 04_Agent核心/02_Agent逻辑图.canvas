@@ -1,0 +1,39 @@
+{
+	"nodes":[
+		{"id":"title","type":"text","text":"# Agent 逻辑图（小白版）\n\n一条主线：用户提问 → Agent 大脑（LLM）→ 决策/规划 → 调用工具或检索知识 → 生成回答。\n下面按编号依次解释常见名词：先看「一句话」，再看「大白话」，最后看「本项目」。","x":0,"y":0,"width":4400,"height":240},
+		{"id":"user","type":"text","text":"## 用户问题\n用户说一句话，比如「帮我查一下订单」。\n\n这是整条链路的输入。 ","x":100,"y":380,"width":560,"height":280,"color":"5"},
+		{"id":"llm","type":"text","text":"## Agent 大脑（LLM）\n大模型负责理解问题、生成回答，也负责决定下一步做什么。\n\n它本身不知道你的数据库和私有资料，所以要靠工具与 RAG 补信息。","x":900,"y":380,"width":640,"height":300,"color":"5"},
+		{"id":"plan","type":"text","text":"## 决策 / 规划\n判断：直接回答？查知识库？调工具？还是分多步做？\n\n复杂任务会拆成多步，每步看结果再决定下一步。","x":1800,"y":380,"width":640,"height":300,"color":"5"},
+		{"id":"tools","type":"text","text":"## 工具 / 知识\n两类外部能力：\n- 工具：查数据库、发请求、算数\n- 知识：从向量库里检索文档片段\n\n把结果塞回上下文，再让模型继续。","x":2700,"y":380,"width":620,"height":300,"color":"5"},
+		{"id":"answer","type":"text","text":"## 最终回答\n模型基于「问题 + 检索到的资料 + 工具结果」生成回复。\n\n流式输出时，答案一个字一个字返回给前端。","x":3600,"y":380,"width":560,"height":300,"color":"5"},
+		{"id":"term1","type":"text","text":"## 1. LLM（大模型）\n一句话：一个能理解和生成文本的神经网络。\n大白话：像读过海量书、很会接话的助手，但它不认识你的私有数据。\n本项目：通过 OpenAI 兼容端点调用（千帆），换供应商只改 env。","x":100,"y":900,"width":820,"height":360,"color":"6"},
+		{"id":"term2","type":"text","text":"## 2. Prompt / System Prompt\n一句话：给模型的指令和背景。\n大白话：System Prompt 像岗位说明书，User Prompt 是用户这次问的话。\n本项目：隐藏的系统提示词 + 历史消息一起发给模型。","x":1140,"y":900,"width":820,"height":360,"color":"6"},
+		{"id":"term3","type":"text","text":"## 3. Token / 上下文窗口\n一句话：模型按 token 读文本和计费，一次能看的 token 数有上限。\n大白话：token 约等于字或词片段；窗口满了就要丢掉早期对话。\n本项目：长对话要裁剪历史，否则报错或变贵。","x":2180,"y":900,"width":820,"height":360,"color":"6"},
+		{"id":"term4","type":"text","text":"## 4. Temperature\n一句话：控制回答的随机性。\n大白话：值越低越稳定死板，越高越有创意但也更飘。\n本项目：查资料取低值，写文案可高一点。","x":3220,"y":900,"width":820,"height":360,"color":"6"},
+		{"id":"term5","type":"text","text":"## 5. Chunk（切片）\n一句话：把长文档切成小段。\n大白话：书太厚不能整本塞给模型，切成一段一段才好查。\n本项目：后面做 RAG 时先切文档再向量化。","x":100,"y":1420,"width":820,"height":360,"color":"4"},
+		{"id":"term6","type":"text","text":"## 6. Embedding（向量化）\n一句话：把文本变成一串数字（向量），语义相近的数字也相近。\n大白话：给每段文字生成一个「语义指纹」，方便按意思找相似。\n本项目：用嵌入模型把 chunk 转成向量。","x":1140,"y":1420,"width":820,"height":360,"color":"4"},
+		{"id":"term7","type":"text","text":"## 7. Vector DB（向量数据库）\n一句话：专门存向量、能做相似度搜索的数据库。\n大白话：普通数据库按精确值查，向量库按「意思像不像」查。\n本项目：PostgreSQL + pgvector，先建表再建索引。","x":2180,"y":1420,"width":820,"height":360,"color":"4"},
+		{"id":"term8","type":"text","text":"## 8. RAG（检索增强生成）\n一句话：先检索资料，再让模型基于资料回答。\n大白话：开卷考试——先翻书找依据，再写答案，减少胡编。\n本项目：用户问题 → 向量检索 → 把片段塞进 Prompt → 回答。","x":3220,"y":1420,"width":820,"height":360,"color":"4"},
+		{"id":"term9","type":"text","text":"## 9. Function Calling / function_tool\n一句话：模型输出「我要调用哪个函数、参数是什么」，由程序去执行。\n大白话：模型自己不动手，只开一张「工具工单」，你的代码负责跑。\n本项目：工具调用结果作为一条 tool 消息回到对话。","x":100,"y":1940,"width":820,"height":360,"color":"2"},
+		{"id":"term10","type":"text","text":"## 10. MCP\n一句话：Model Context Protocol，让大模型用统一方式连接外部工具和数据源。\n大白话：像 USB 接口——工具按这个标准做，模型就能插上用。\n本项目：先理解概念，后面接第三方能力时再引入。","x":1140,"y":1940,"width":820,"height":360,"color":"2"},
+		{"id":"term11","type":"text","text":"## 11. Tool（工具）\n一句话：模型可以调用的具体函数。\n大白话：查天气、查订单、发邮件都是一个个工具。\n本项目：对应 tool_calls 表，记录参数、结果和状态。","x":2180,"y":1940,"width":820,"height":360,"color":"2"},
+		{"id":"term12","type":"text","text":"## 12. ReAct / 多步循环\n一句话：思考 → 行动 → 观察 → 再思考，循环直到完成。\n大白话：像人做事：先想一步、做一步、看结果再决定下一步。\n本项目：对应 agent_runs 表，记录每一步状态。","x":3220,"y":1940,"width":820,"height":360,"color":"2"},
+		{"id":"term13","type":"text","text":"## 13. 短期记忆（对话历史）\n一句话：当前会话里的历史消息。\n大白话：记住这轮对话前面说了啥，靠把历史消息一起发给模型。\n本项目：messages 表按 conversation_id 查询。","x":100,"y":2460,"width":820,"height":360,"color":"3"},
+		{"id":"term14","type":"text","text":"## 14. 长期记忆（Memory）\n一句话：跨会话保留的用户偏好和事实。\n大白话：记住「用户住在北京」这种长期信息，下次开新对话也知道。\n本项目：user_memories 表占位，阶段 E 实现抽取与召回。","x":1140,"y":2460,"width":820,"height":360,"color":"3"},
+		{"id":"term15","type":"text","text":"## 15. Streaming / SSE\n一句话：回答边生成边返回，不等整段写完。\n大白话：像聊天气泡一个个字冒出来。\n本项目：前端 Client Component 收增量，nginx 要关 buffering。","x":2180,"y":2460,"width":820,"height":360,"color":"1"},
+		{"id":"term16","type":"text","text":"## 16. Guardrail / Evaluation\n一句话：护栏管「不能说什么/做什么」，评测管「效果好不好」。\n大白话：护栏是安全带，评测是考试成绩。\n本项目：上线前做权限隔离、成本控制、回答质量抽查。","x":3220,"y":2460,"width":820,"height":360,"color":"1"},
+		{"id":"legend","type":"text","text":"## 颜色图例\n- 6 紫：模型与提示（1–4）\n- 4 绿：RAG / 向量（5–8）\n- 2 橙：工具与规划（9–12）\n- 3 黄：记忆与上下文（13–14）\n- 1 红：工程与治理（15–16）\n- 5 青：主链路\n\n读图顺序：先看上面主链路，再按编号 1→16 读名词卡片。","x":100,"y":3020,"width":4200,"height":280}
+	],
+	"edges":[
+		{"id":"e-user-llm","fromNode":"user","fromSide":"right","toNode":"llm","toSide":"left","color":"5","label":"提问"},
+		{"id":"e-llm-plan","fromNode":"llm","fromSide":"right","toNode":"plan","toSide":"left","color":"5","label":"理解与决策"},
+		{"id":"e-plan-tools","fromNode":"plan","fromSide":"right","toNode":"tools","toSide":"left","color":"5","label":"需要外部信息时"},
+		{"id":"e-tools-answer","fromNode":"tools","fromSide":"right","toNode":"answer","toSide":"left","color":"5","label":"生成"},
+		{"id":"e5-6","fromNode":"term5","fromSide":"right","toNode":"term6","toSide":"left","color":"4","label":"向量化"},
+		{"id":"e6-7","fromNode":"term6","fromSide":"right","toNode":"term7","toSide":"left","color":"4","label":"存入"},
+		{"id":"e7-8","fromNode":"term7","fromSide":"right","toNode":"term8","toSide":"left","color":"4","label":"检索"},
+		{"id":"e9-10","fromNode":"term9","fromSide":"right","toNode":"term10","toSide":"left","color":"2","label":"都为了接工具"},
+		{"id":"e10-11","fromNode":"term10","fromSide":"right","toNode":"term11","toSide":"left","color":"2","label":"落地为函数"},
+		{"id":"e13-14","fromNode":"term13","fromSide":"right","toNode":"term14","toSide":"left","color":"3","label":"补齐"}
+	]
+}

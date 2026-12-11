@@ -1,0 +1,19 @@
+{
+	"nodes":[
+		{"id":"title","type":"text","text":"# Agent Chat 库表逻辑图\n\n主链路：users → conversations → messages；扩展表：tool_calls（工具调用）、agent_runs（多步任务）、user_memories（长期记忆）。\n对应 2026-12-14 计划：先把库表和代码实现落地，不接模型、不做流式。","x":0,"y":0,"width":2400,"height":170},
+		{"id":"users","type":"text","text":"## users（用户表）\n- id : UUID · PK\n- email : VARCHAR(255) · UNIQUE（待补）\n- password_hash : VARCHAR(255)（待补）\n- status : INT · 0 禁用 / 1 启用\n- created_at / updated_at : TIMESTAMP\n\n> 现在 email 还是 unique=False，登录即注册前必须改成唯一。","x":80,"y":280,"width":440,"height":360,"color":"1"},
+		{"id":"conversations","type":"text","text":"## conversations（会话表）\n- id : UUID · PK\n- user_id : UUID · FK → users.id\n- title : VARCHAR(255)\n- status : INT · 0 归档 / 1 正常\n- created_at / updated_at : TIMESTAMP\n- deleted_at : TIMESTAMP（软删除可选）\n\n> 列表、详情、删除全部按 user_id 过滤。","x":780,"y":280,"width":460,"height":400,"color":"2"},
+		{"id":"messages","type":"text","text":"## messages（消息表）\n- id : UUID · PK\n- conversation_id : UUID · FK → conversations.id\n- role : VARCHAR(20) · user / assistant / system / tool\n- content : TEXT\n- status : INT（生成中 / 完成 / 撤销）\n- token_count : INT\n- parent_id : UUID（重试分支，可选）\n- created_at : TIMESTAMP\n\n> 一条消息属于一个会话；查询历史按 conversation_id + user_id。","x":1500,"y":280,"width":480,"height":460,"color":"3"},
+		{"id":"user_memories","type":"text","text":"## user_memories（长期记忆，阶段 E）\n- id : UUID · PK\n- user_id : UUID · FK → users.id\n- content : TEXT\n- source : VARCHAR(50)\n- created_at : TIMESTAMP\n\n> 今天先建表占位，不实现记忆抽取。","x":80,"y":840,"width":440,"height":320,"color":"6"},
+		{"id":"agent_runs","type":"text","text":"## agent_runs（多步任务，阶段 E）\n- id : UUID · PK\n- conversation_id : UUID · FK → conversations.id\n- status : INT\n- steps : JSONB\n- error : TEXT\n- started_at / finished_at : TIMESTAMP\n\n> 记录一次 Agent 执行的步骤和状态。","x":780,"y":860,"width":460,"height":320,"color":"5"},
+		{"id":"tool_calls","type":"text","text":"## tool_calls（工具调用，阶段 D）\n- id : UUID · PK\n- message_id : UUID · FK → messages.id\n- tool_name : VARCHAR(100)\n- arguments : JSONB\n- result : JSONB\n- status : INT\n- started_at / finished_at : TIMESTAMP\n\n> 一次工具调用挂在一消息下面，便于回放。","x":1500,"y":900,"width":480,"height":360,"color":"4"},
+		{"id":"conventions","type":"text","text":"## 设计约定（不要跳步）\n1. 主键统一 UUID；每张业务表都带 user_id，杜绝后期回填。\n2. 所有查询都带 user_id（和 conversation_id），不写裸 id 查询。\n3. 时间字段用 datetime，响应 Schema 里也写 datetime，别写 str。\n4. 软删除靠 status / deleted_at，删完查询要过滤掉。\n5. 模型必须在 main.py 里 import，create_all 才看得见；改字段要用 Alembic，create_all 不改已有表。","x":80,"y":1380,"width":1900,"height":240}
+	],
+	"edges":[
+		{"id":"e-users-conversations","fromNode":"users","fromSide":"right","toNode":"conversations","toSide":"left","toEnd":"arrow","color":"1","label":"1 : N · user_id"},
+		{"id":"e-conversations-messages","fromNode":"conversations","fromSide":"right","toNode":"messages","toSide":"left","toEnd":"arrow","color":"2","label":"1 : N · conversation_id"},
+		{"id":"e-messages-toolcalls","fromNode":"messages","fromSide":"bottom","toNode":"tool_calls","toSide":"top","toEnd":"arrow","color":"3","label":"1 : N · message_id"},
+		{"id":"e-conversations-agentruns","fromNode":"conversations","fromSide":"bottom","toNode":"agent_runs","toSide":"top","toEnd":"arrow","color":"2","label":"1 : N · conversation_id"},
+		{"id":"e-users-memories","fromNode":"users","fromSide":"bottom","toNode":"user_memories","toSide":"top","toEnd":"arrow","color":"1","label":"1 : N · user_id"}
+	]
+}
