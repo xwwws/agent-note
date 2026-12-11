@@ -7,7 +7,7 @@
 
 ## 笔记
 
-- [Agent 逻辑图（Canvas）](./02_Agent逻辑图.canvas) —— 主链路 + 16 个名词卡片（RAG / function_tool / MCP / 向量库 / 记忆 / 流式 / 护栏等）
+- [Agent 逻辑图（Canvas）](./02_Agent逻辑图.canvas) —— 主链路 + 18 个名词卡片（RAG / function_tool / MCP / 向量库 / 记忆 / Skill / 流式 / 护栏等）  **（还需要让ai自己在规划一下  现在写的有点乱）**
 
 ## 待办
 
