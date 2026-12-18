@@ -85,18 +85,18 @@ users = session.scalars(stmt).all()
 
 常用构件速查：
 
-| 构件 | 例子 | 说明 |
-| --- | --- | --- |
-| `select(...)` | `select(UserDB)` | 选实体；也可 `select(UserDB.id, UserDB.name)` 选列 |
-| `.where(...)` | `.where(UserDB.id == uid)` | 条件，等价于 SQL 的 WHERE |
-| `.order_by(...)` | `.order_by(UserDB.created_at.desc())` | 排序 |
-| `.limit(n)` / `.offset(n)` | `.limit(20).offset(40)` | 分页 |
-| `.join(...)` | `.join(MessageDB, MessageDB.user_id == UserDB.id)` | 关联 |
-| `.group_by(...)` | `.group_by(UserDB.status)` | 分组 |
-| `.having(...)` | `.having(func.count() > 1)` | 分组后的条件 |
-| `.distinct()` | `select(UserDB.city).distinct()` | 去重 |
-| `func.count()` | `select(func.count()).select_from(UserDB)` | 聚合，返回单个数字 |
-| `text("...")` | `session.execute(text("SELECT 1"))` | 写原生 SQL，少用 |
+| 构件                         | 例子                                                 | 说明                                         |
+| -------------------------- | -------------------------------------------------- | ------------------------------------------ |
+| `select(...)`              | `select(UserDB)`                                   | 选实体；也可 `select(UserDB.id, UserDB.name)` 选列 |
+| `.where(...)`              | `.where(UserDB.id == uid)`                         | 条件，等价于 SQL 的 WHERE                         |
+| `.order_by(...)`           | `.order_by(UserDB.created_at.desc())`              | 排序                                         |
+| `.limit(n)` / `.offset(n)` | `.limit(20).offset(40)`                            | 分页                                         |
+| `.join(...)`               | `.join(MessageDB, MessageDB.user_id == UserDB.id)` | 关联                                         |
+| `.group_by(...)`           | `.group_by(UserDB.status)`                         | 分组                                         |
+| `.having(...)`             | `.having(func.count() > 1)`                        | 分组后的条件                                     |
+| `.distinct()`              | `select(UserDB.city).distinct()`                   | 去重                                         |
+| `func.count()`             | `select(func.count()).select_from(UserDB)`         | 聚合，返回单个数字                                  |
+| `text("...")`              | `session.execute(text("SELECT 1"))`                | 写原生 SQL，少用                                 |
 
 两个容易混的查询：
 
@@ -126,18 +126,18 @@ count  = session.scalar(select(func.count()).select_from(UserDB))  # int
 
 ### 4.2 Result 上的常用方法
 
-| 方法 | 返回 | 空结果时 | 适合 |
-| --- | --- | --- | --- |
-| `.all()` | list | `[]` | 明确要全部 |
-| `.first()` | 第一个 | `None` | 取一条，不关心是否唯一 |
-| `.one()` | 唯一一个 | 抛 `NoResultFound` / `MultipleResultsFound` | 强制必须恰好一条 |
-| `.one_or_none()` | 唯一一个或 `None` | `None` | 0 或 1 条都合法 |
-| `.scalar()` | 第一行第一列 | `None` | 只取一个值 |
-| `.fetchone()` | 下一行 | `None` | 流式消费 |
-| `.fetchmany(n)` | 下 n 行 | `[]` | 分批取 |
-| `.mappings()` | `RowMapping` 列表，像 dict | `[]` | 想按列名取值 |
-| `.unique()` | 去重后的 Result | 同上 | `joinedload` 查集合时必加 |
-| `.yield_per(n)` | 分批缓冲的 Result | 同上 | 大结果集，别再 `.all()` |
+| 方法               | 返回                     | 空结果时                                       | 适合                  |
+| ---------------- | ---------------------- | ------------------------------------------ | ------------------- |
+| `.all()`         | list                   | `[]`                                       | 明确要全部               |
+| `.first()`       | 第一个                    | `None`                                     | 取一条，不关心是否唯一         |
+| `.one()`         | 唯一一个                   | 抛 `NoResultFound` / `MultipleResultsFound` | 强制必须恰好一条            |
+| `.one_or_none()` | 唯一一个或 `None`           | `None`                                     | 0 或 1 条都合法          |
+| `.scalar()`      | 第一行第一列                 | `None`                                     | 只取一个值               |
+| `.fetchone()`    | 下一行                    | `None`                                     | 流式消费                |
+| `.fetchmany(n)`  | 下 n 行                  | `[]`                                       | 分批取                 |
+| `.mappings()`    | `RowMapping` 列表，像 dict | `[]`                                       | 想按列名取值              |
+| `.unique()`      | 去重后的 Result            | 同上                                         | `joinedload` 查集合时必加 |
+| `.yield_per(n)`  | 分批缓冲的 Result           | 同上                                         | 大结果集，别再 `.all()`    |
 
 示例：
 

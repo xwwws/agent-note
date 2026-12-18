@@ -142,7 +142,7 @@ DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg://", 1)
 | `alembic upgrade +1`                      | 只升一步                      |
 | `alembic downgrade -1`                    | 回退一步                      |
 | `alembic downgrade base`                  | 全部回退（清空）                  |
-| `alembic current`                         | 当前库处在哪个 revision          |
+| `alembic current`                         | alem                      |
 | `alembic history`                         | 迁移历史                      |
 | `alembic heads`                           | 查看是否有多个 head（分支冲突）        |
 | `alembic check`                           | 检查模型和迁移是否一致（不生成文件）        |
